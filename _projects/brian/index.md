@@ -42,13 +42,16 @@ System block diagram
 Frame-based temporal coding, 10 ms window
 
 ## 2. Electronics
-{% include image-gallery.html images="BRIAN_pcb_hd.png" height="500" %}
-Assembled BRIAN board
+{% include image-gallery.html images="BRIAN_circuit_hd.png" height="500" %}
+Three synapses feeding one leaky integrate-and-fire neuron (LTspice)
 
 - **Synapses:** an MCP4361 digital potentiometer sets the weight, a 15 kOhm series resistor limits current and an SN74HC4066 analog switch gates it only while an input pulse is present. Weights above 50 are excitatory and below 50 are inhibitory.
 - **Neurons:** a leaky integrate-and-fire design built from a non-inverting Miller integrator, a hysteretic comparator, a monostable pulse generator (500 us action potential) and MOSFET reset circuits.
 - **Power:** a 2S 18650 Li-ion pack through an LDO regulator, deliberately avoiding switching supplies whose ripple would disturb high-impedance analog nodes.
 - **Layout:** four layers with solid ground planes shielding the analog nodes from SPI traffic, guard traces, and a repeated, bussed neuron/synapse block layout.
+{% include image-gallery.html images="BRIAN_pcb_hd.png" height="500" %}
+Assembled BRIAN board
+
 - A single-neuron, single-synapse Veroboard prototype exposed faults that simulation had missed, such as an unreliable rising-edge trigger and floating reset gates, which were fixed before the PCB was ordered.
 {% include image-gallery.html images="BRIAN_layout_hd.png" height="400" %}
 KiCad PCB layout
