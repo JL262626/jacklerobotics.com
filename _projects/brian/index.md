@@ -14,7 +14,7 @@ skills:
   - Genetic Algorithms
   - CUDA
 
-main-image: /BRIAN_pcb.png
+main-image: /BRIAN_pcb_hd.png
 ---
 
 ---
@@ -31,18 +31,18 @@ main-image: /BRIAN_pcb.png
 
 # How?
 ## 1. System Architecture
-{% include image-gallery.html images="BRIAN_system.png" height="300" %}
+{% include image-gallery.html images="BRIAN_system_hd.png" height="300" %}
 System block diagram
 
 - A Pong game written in Python (Pygame) on a PC sends the game state over USB serial to a Raspberry Pi Pico 2.
 - The Pico converts the six inputs (ball X/Y, ball velocity, both paddle positions) into microsecond-accurate pulses, and timestamps the output spikes with hardware interrupts to decide whether to move the paddle up, down or stay still.
 - Information is carried by spike timing (time-to-first-spike) within 10 ms frames at 100 Hz. The first output neuron to fire makes the decision.
 - Between those, the analog network does the actual inference with no digital clock.
-{% include image-gallery.html images="BRIAN_timing.png" height="300" %}
+{% include image-gallery.html images="BRIAN_timing_hd.png" height="300" %}
 Frame-based temporal coding, 10 ms window
 
 ## 2. Electronics
-{% include image-gallery.html images="BRIAN_pcb.png" height="500" %}
+{% include image-gallery.html images="BRIAN_pcb_hd.png" height="500" %}
 Assembled BRIAN board
 
 - **Synapses:** an MCP4361 digital potentiometer sets the weight, a 15 kOhm series resistor limits current and an SN74HC4066 analog switch gates it only while an input pulse is present. Weights above 50 are excitatory and below 50 are inhibitory.
@@ -50,7 +50,7 @@ Assembled BRIAN board
 - **Power:** a 2S 18650 Li-ion pack through an LDO regulator, deliberately avoiding switching supplies whose ripple would disturb high-impedance analog nodes.
 - **Layout:** four layers with solid ground planes shielding the analog nodes from SPI traffic, guard traces, and a repeated, bussed neuron/synapse block layout.
 - A single-neuron, single-synapse Veroboard prototype exposed faults that simulation had missed, such as an unreliable rising-edge trigger and floating reset gates, which were fixed before the PCB was ordered.
-{% include image-gallery.html images="BRIAN_layout.png" height="400" %}
+{% include image-gallery.html images="BRIAN_layout_hd.png" height="400" %}
 KiCad PCB layout
 
 ## 3. Firmware and Software
@@ -58,6 +58,6 @@ KiCad PCB layout
 - A Python simulator models the synapse and neuron membrane dynamics, validated against SPICE and bench measurements, and sped up with NumPy and Numba JIT compilation.
 - Training uses a genetic algorithm: many Pong games are simulated in parallel (ported to CUDA), the top 10% of weight sets carry over, the middle breed and the bottom quarter are replaced, and 2% of weights mutate each generation.
 - Hardware-in-the-loop evolution then tuned the weights against the physical board, so the network compensates for component tolerances, op-amp offsets and parasitics.
-{% include image-gallery.html images="BRIAN_training.png" height="400" %}
+{% include image-gallery.html images="BRIAN_training_hd.png" height="400" %}
 Best weight set score over 430 generations
 <br>
